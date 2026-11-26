@@ -1,13 +1,15 @@
+
 name: "LeetCode Cookies Updater"
 description: "Automatically update LeetCode CSRF token and session cookie values in GitHub repository secrets every 2 weeks"
 author: "Vishrut Jha"
+
 branding:
   icon: "refresh-cw"
   color: "green"
 
 inputs:
   github-token:
-    description: "GitHub token with repo scope"
+    description: "GitHub token with permission to update repository secrets"
     required: true
   leetcode-email:
     description: "LeetCode account email"
@@ -20,15 +22,40 @@ runs:
   using: "composite"
   steps:
     - name: Setup Node.js
-      uses: actions/setup-node@v2
+      uses: actions/setup-node@v4
       with:
-        node-version: 14
-    - name: Install dependencies
-      run: npm ci
+        node-version: 20
+
+    - name: Debug npm environment
+      run: |
+        echo "Current directory:"
+        pwd
+
+        echo "Node version:"
+        node --version
+
+        echo "NPM version:"
+        npm --version
+
+        echo "Package files:"
+        ls -la
+
+        echo "Dependencies:"
+        node -e "console.log(JSON.stringify(require('./package.json').dependencies, null, 2))"
+
+        echo "Lockfile information:"
+        node -e "const l = require('./package-lock.json'); console.log('lockfileVersion:', l.lockfileVersion); console.log('root dependencies:', JSON.stringify(l.packages?.['']?.dependencies, null, 2))"
       working-directory: ${{ github.action_path }}
       shell: bash
+
+    - name: Install dependencies
+      run: npm ci --verbose
+      working-directory: ${{ github.action_path }}
+      shell: bash
+
     - name: Fetch LeetCode cookies
       run: node fetchLeetCodeCookies.js
+      working-directory: ${{ github.action_path }}
       shell: bash
       env:
         GITHUB_TOKEN: ${{ inputs.github-token }}
