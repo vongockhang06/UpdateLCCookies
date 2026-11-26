@@ -1,14 +1,20 @@
 {
   "name": "update-lc-cookies",
   "version": "1.0.0",
-  "description": "Automatically update LeetCode cookies in GitHub repository secrets",
+  "description": "Automatically update LeetCode CSRF token and session cookie values in GitHub repository secrets every 2 weeks",
   "main": "fetchLeetCodeCookies.js",
   "scripts": {
     "start": "node fetchLeetCodeCookies.js"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vongockhang06/UpdateLCCookies.git"
+  },
+  "author": "Khang",
+  "license": "MIT",
   "dependencies": {
     "axios": "^0.21.4",
-    "puppeteer": "^10.4.0",
-    "libsodium-wrappers": "^0.7.15"
+    "libsodium-wrappers": "^0.8.4",
+    "puppeteer": "^10.4.0"
   }
 }
